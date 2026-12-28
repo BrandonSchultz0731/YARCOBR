@@ -14,7 +14,12 @@ else to edit.
 `.pdf` (e.g. `2026-08.pdf`). Files that don't match this pattern are ignored
 by the site (they simply won't show up — nothing will break).
 
-To remove a report, delete its PDF from this folder and commit — it will
+**Optional cover image:** to show the report's front cover on the home page,
+also upload it here as `YYYY-MM.jpg` (e.g. `2027-01.jpg`), about 640 pixels
+wide. Without one, the home page shows a plain tile with the month on it.
+
+To remove a report, delete its PDF (and its cover image, if any)
+from this folder and commit — it will
 disappear from the site automatically too.
 
 ## Does the PDF have buttons or links? Make them clickable first

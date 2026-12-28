@@ -328,8 +328,21 @@
           '<span class="arrow" aria-hidden="true">→</span>';
         heroActions.prepend(heroBtn);
 
-        panel.querySelector(".thumb span").textContent =
-          latest.title.toUpperCase();
+        const thumb = panel.querySelector(".thumb");
+        if (latest.cover) {
+          // The report's own cover, linked to the report. Only months with a
+          // YYYY-MM.jpg beside the PDF have one; the rest keep the tile.
+          const coverLink = document.createElement("a");
+          coverLink.href = "/report?month=" + latest.slug;
+          coverLink.className = "thumb thumb-cover";
+          const img = document.createElement("img");
+          img.src = latest.cover;
+          img.alt = "Read the " + latest.title + " market report";
+          coverLink.appendChild(img);
+          thumb.replaceWith(coverLink);
+        } else {
+          thumb.querySelector("span").textContent = latest.title.toUpperCase();
+        }
         panel.querySelector("h3").textContent = latest.title + " market report";
         panel.querySelector("p").textContent = latest.excerpt;
 

@@ -125,6 +125,10 @@ records it in `reports.json`, and that report's page shows a "Take the
 survey" button in the toolbar and again below the document. A report without
 one shows neither. Nothing to edit by hand.
 
+**Cover images are optional.** Put `YYYY-MM.jpg` beside the PDF and the home
+page shows it, linked to the report, while that report is the current one.
+Without it the home page shows a plain tile with the month.
+
 **Filenames that don't match `YYYY-MM.pdf` are simply skipped** (logged as a
 warning in the Action's run log) rather than breaking the site — a typo in a
 filename can't take the whole site down.

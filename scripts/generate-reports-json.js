@@ -8,6 +8,9 @@
  * like the Mailchimp Community Pulse link behind the button), it is listed
  * as `survey`, and the report page shows a survey button above and below the
  * document. Nothing to edit by hand: the URL comes from the PDF itself.
+ *
+ * If a YYYY-MM.jpg sits beside the PDF, it is listed as `cover`, and the home
+ * page shows it while that report is the current one.
  */
 const fs = require("fs");
 const path = require("path");
@@ -33,6 +36,9 @@ const MONTH_NAMES = [
 
 // Strict filename rule: exactly YYYY-MM.pdf
 const FILENAME_PATTERN = /^(\d{4})-(\d{2})\.pdf$/;
+
+// Optional cover image beside the PDF: exactly YYYY-MM.jpg
+const COVER_PATTERN = /^\d{4}-\d{2}\.jpg$/;
 
 const SURVEY_URL = /survey/i;
 
@@ -63,6 +69,13 @@ async function main() {
 
   allFiles.forEach(function (filename) {
     if (filename === "README.md") return; // expected, not an error
+    // A cover is picked up with its PDF below; one without a PDF is reported.
+    if (
+      COVER_PATTERN.test(filename) &&
+      allFiles.includes(filename.replace(/\.jpg$/, ".pdf"))
+    ) {
+      return;
+    }
     const match = filename.match(FILENAME_PATTERN);
 
     if (!match) {
@@ -88,6 +101,9 @@ async function main() {
   });
 
   for (const report of reports) {
+    if (allFiles.includes(report.slug + ".jpg")) {
+      report.cover = "reports/" + report.slug + ".jpg";
+    }
     const survey = await findSurvey(path.join(__dirname, "..", report.pdf));
     if (survey) report.survey = survey;
   }
